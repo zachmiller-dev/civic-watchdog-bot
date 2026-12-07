@@ -1,0 +1,60 @@
+{
+  "timezone": "owner-local",
+  "note": "Specs from getting-started-civic-watchdog. None were live on the source bot yet. 5-min/day owners get only daily-brief, agenda-watch, meeting-day-prep and monday-one-thing.",
+  "routines": [
+    {
+      "name": "daily-brief",
+      "schedule": "Daily at the owner's brief time (default 7:00 AM)",
+      "cron": "0 7 * * *",
+      "prompt": "Read THREADS.md, prefs.md and TOWN_STATE.md; check all sources and the bot inbox; write the brief in household-brief format (under 400 words by default; consent items over the threshold, default $10,000, get their own headline); say \"Quiet day\" if nothing; update files."
+    },
+    {
+      "name": "agenda-watch",
+      "schedule": "Every 3 hours 7 AM-9 PM on weekdays, once a day on weekends",
+      "cron": "0 7,10,13,16,19 * * 1-5 ; 0 9 * * 0,6",
+      "prompt": "Run household-brief agenda steps, including packet diff and consent-item unpack; alert the owner on High items only."
+    },
+    {
+      "name": "meeting-day-prep",
+      "schedule": "7:00 AM on meeting days that have High/Med items",
+      "cron": "0 7 * * * (only acts on meeting days)",
+      "prompt": "Build the prep packet and offer a comment and exhibit; the next day log votes and run contradiction/coalition checks."
+    },
+    {
+      "name": "records-clock",
+      "schedule": "Weekdays 9:00 AM, plus a wake on agency replies to the bot inbox",
+      "cron": "0 9 * * 1-5",
+      "prompt": "Review records.csv, cases/ and campaign/ deadlines; flag anything due within 2 business days or overdue and windows closing in 7 days; draft follow-ups; never send without the owner's yes."
+    },
+    {
+      "name": "statehouse-neighbor-sweep",
+      "schedule": "Wednesdays 8:00 AM (daily while the legislature is in session)",
+      "cron": "0 8 * * 3",
+      "prompt": "Run the lawful-enforcement legislation watch; flag hearings within 10 days."
+    },
+    {
+      "name": "monday-one-thing",
+      "schedule": "Mondays, with the daily brief",
+      "cron": "0 7 * * 1",
+      "prompt": "Add one concrete owner action for the week to the brief."
+    },
+    {
+      "name": "sunday-review",
+      "schedule": "Sundays 6:00 PM",
+      "cron": "0 18 * * 0",
+      "prompt": "Weekly review and weight changes; tell the owner what changed."
+    },
+    {
+      "name": "monthly-refresh",
+      "schedule": "1st of the month 8:00 AM",
+      "cron": "0 8 1 * *",
+      "prompt": "Re-verify sources and TOWN_STATE.md lines older than 90 days, refresh baseline, run red flags, refresh bench data if courts are watched."
+    },
+    {
+      "name": "quarterly-check-in",
+      "schedule": "First Sunday of Jan/Apr/Jul/Oct",
+      "cron": "0 10 1-7 1,4,7,10 0",
+      "prompt": "Check in with the owner on bodies, topics, time level and preferences."
+    }
+  ]
+}
